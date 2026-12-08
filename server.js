@@ -7,6 +7,13 @@ const cors = require('cors');
 const jwt = require('jsonwebtoken');
 const path = require('path');
 
+// Crea la base de datos e importa las tablas la primera vez (ver init_db.js)
+try {
+    require('child_process').execFileSync(process.execPath, [path.join(__dirname, 'init_db.js')], { stdio: 'inherit' });
+} catch (e) {
+    console.error('⚠️ No se pudo preparar la base de datos automáticamente.');
+}
+
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
